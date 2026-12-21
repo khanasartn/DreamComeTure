@@ -442,7 +442,7 @@
         var shareText = title + " — " + summary + " | เลขนำโชค: " + nums;
         lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
         var lineUrl = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(shareText);
-        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + ""e=" + encodeURIComponent(shareText);
+        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + encodeURIComponent(shareText);
 
         var box = $("dreamResult");
         box.classList.remove("hidden");
