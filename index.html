@@ -441,6 +441,10 @@ if (showDob) {
   }
 }
 var personalText = personalNums.length ? personalNums.join(", ") : "";
+lastNums = personalText ? (nums + ", " + personalText) : nums;
+
+var shareText = title + " — " + summary + " | เลขตำรา: " + nums + (personalText ? " | เลขเสริมวันเกิด: " + personalText : "");
+lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
         
 
         var dobMeta = "";
@@ -483,6 +487,10 @@ var personalText = personalNums.length ? personalNums.join(", ") : "";
             '<div class="lucky-box">' +
               '<div style="font-weight:800;color:#2b1464;">เลขนำโชคตามความเชื่อ</div>' +
               '<div class="lucky-nums">' + nums + '</div>' +
+              (personalText
+  ? '<div style="font-size:13px;font-weight:700;color:#5b21b6;margin-top:8px;">เลขเสริมตามวันเกิด</div>' +
+    '<div class="lucky-nums" style="font-size:20px;margin:4px 0 8px;">' + personalText + '</div>'
+  : '') +
               '<div style="font-size:12px;color:#5a4b81;margin-bottom:10px;">เป็นเพียงแนวทาง ไม่เกี่ยวกับการพนัน</div>' +
               '<button type="button" class="sec" style="width:100%;margin-bottom:8px;" id="copyNumsBtn">คัดลอกเลข</button>' +
               '<button type="button" class="lav" style="width:100%;" id="sendBudgetBtn">ส่งเลขไปจัดงบ (ข้อ 2)</button>' +
