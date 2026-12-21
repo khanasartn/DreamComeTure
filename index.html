@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream & Lucky Hub | ทำนายฝัน & จัดงบสายมู</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --navy: #0f2c59;
+      --navy-2: #1b4373;
+      --gold: #b7791f;
+      --gold-soft: #fef9e7;
+      --gold-border: #f1c40f;
+      --border: #dfe4ea;
+      --ok-bg: #eefaf3;
+      --ok-ink: #145a32;
+      --warn-bg: #fdf2f2;
+      --warn-ink: #9b1c1c;
+      --shadow: 0 10px 28px rgba(15, 44, 89, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: radial-gradient(circle at top, #e8eef5 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand span { color: #f7dc6f; }
+    .hero-sub { color: #dbe6f2; font-size: 14px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: linear-gradient(180deg, var(--navy-2), var(--navy));
+      color: #fff;
+      border-color: var(--navy);
+    }
+    button.gold {
+      background: linear-gradient(180deg, #d69e2e, var(--gold));
+      color: #fff;
+      border-color: var(--gold);
+    }
+    button.ghost-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+      font-size: 13.5px;
+      padding: 7px 12px;
+    }
+
+    .search-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .search-box input {
+      flex: 1 1 240px;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      font-size: 17px;
+      outline: none;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 13.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.26);
+      font-weight: 600;
+    }
+    .chip:hover { background: rgba(247, 220, 111, 0.25); }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #f7dc6f;
+      color: #7d5a08;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 20px; color: var(--navy); }
+    h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+    .sub { font-size: 13.5px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    label { display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    input, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafbfd;
+      color: var(--ink);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cat-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .cat-btn strong { display: block; color: var(--navy); font-size: 15.5px; }
+    .cat-btn small { color: var(--muted); font-size: 12.5px; }
+
+    .result-card {
+      margin-top: 16px;
+      border: 1px solid #b7e4c7;
+      background: var(--ok-bg);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--ink);
+    }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .omen-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: var(--navy);
+      color: #f7dc6f;
+    }
+    .aspects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .aspect {
+      background: #fff;
+      border: 1px solid #d5e8dc;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14.5px;
+    }
+    .num-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .num-tag {
+      background: var(--navy);
+      color: #f7dc6f;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 15.5px;
+    }
+
+    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .trend-card { border-radius: 16px; padding: 16px; border: 1px solid var(--border); background: #f8fafc; }
+    .trend-card.restrict { background: var(--warn-bg); border-color: #f5c2c7; color: var(--warn-ink); }
+    .big-num { font-size: 20px; font-weight: 800; margin-top: 6px; color: var(--navy); }
+    .trend-card.restrict .big-num { color: var(--warn-ink); }
+
+    .notice-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .kpi .num { font-size: 22px; font-weight: 800; color: var(--navy); }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: #eef2f6; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #e0f2fe; color: #0369a1; }
+
+    .hidden { display: none; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; max-width: 460px; width: 100%; border-radius: 18px; padding: 20px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO + SEARCH (MyHora/Sanook-inspired upgraded UI) -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="brand" id="appTitle">ทำนายฝัน & <span>เลขมงคล</span></div>
+          <div class="hero-sub" id="appSub">ค้นหาง่าย อ่านจบครบ 3 ด้าน • ผูกวันเกิด พ.ศ. • คุมงบไม่ให้บานปลาย</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="ghost-light" onclick="toggleLang()">EN / ไทย</button>
+          <button type="button" class="ghost-light hidden" id="exitAdminBtn" onclick="exitAdmin()">ออกจากแอดมิน</button>
+          <button type="button" class="ghost-light" id="adminLoginBtn" onclick="openAdminModal()">แอดมิน</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="dreamInput" type="text" placeholder="พิมพ์สิ่งที่ฝัน เช่น งูใหญ่, งูรัด, น้ำท่วม, ทอง, ฟันหัก, พระ..." />
+        <button type="button" class="gold" id="btnDream" onclick="runDreamReading()">ทำนายฝันเลย</button>
+      </div>
+
+      <div class="chips" id="quickChips">
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นงูใหญ่')">งูใหญ่</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันว่างูรัด')">งูรัด</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันว่าโดนงูกัด')">งูกัด</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นน้ำท่วม')">น้ำท่วม</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นทอง')">เงิน/ทอง</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นคนตาย')">คนตาย</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันว่าฟันหัก')">ฟันหัก</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นพระ')">พระ/วัด</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันว่าจับปลา')">จับปลา</button>
+        <button type="button" class="chip" onclick="pickDream('ฝันเห็นไฟไหม้')">ไฟไหม้</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span id="quotaText">โควตาทดลองฟรีวันนี้: เหลือ 2 / 2 ครั้ง</span>
+      <button type="button" class="gold" id="unlockBtn" onclick="openUnlockModal()">ปลดล็อกตัวเต็ม (79 บ. / $3.99)</button>
+    </div>
+
+    <!-- CUSTOMER FRONTEND -->
+    <main id="userView">
+      <!-- 1. Dream + Birthdate + Lucky Window + Category Browser + Rich Result Card -->
+      <section class="card">
+        <div class="sec-head">
+          <h2 id="sec1Title">1. ทำนายฝันตามวันเกิด + เวลาเสี่ยงดวง + เลขมงคล</h2>
+          <span class="sub" id="sec1Hint">กรอก พ.ศ. ได้เลย • เวลา 24 ชม. เว้นว่างได้</span>
+        </div>
+
+        <div class="grid-2">
+          <div id="thBirthWrap">
+            <label>วัน / เดือน / ปีเกิด (พิมพ์ พ.ศ.)</label>
+            <div class="grid-3">
+              <select id="thDay" aria-label="เลือกวันเกิด">
+                <option value="1">วันที่ 1</option><option value="2">วันที่ 2</option><option value="3">วันที่ 3</option>
+                <option value="4">วันที่ 4</option><option value="5">วันที่ 5</option><option value="6">วันที่ 6</option>
+                <option value="7">วันที่ 7</option><option value="8">วันที่ 8</option><option value="9">วันที่ 9</option>
+                <option value="10">วันที่ 10</option><option value="11">วันที่ 11</option><option value="12">วันที่ 12</option>
+                <option value="13">วันที่ 13</option><option value="14" selected>วันที่ 14</option><option value="15">วันที่ 15</option>
+                <option value="16">วันที่ 16</option><option value="17">วันที่ 17</option><option value="18">วันที่ 18</option>
+                <option value="19">วันที่ 19</option><option value="20">วันที่ 20</option><option value="21">วันที่ 21</option>
+                <option value="22">วันที่ 22</option><option value="23">วันที่ 23</option><option value="24">วันที่ 24</option>
+                <option value="25">วันที่ 25</option><option value="26">วันที่ 26</option><option value="27">วันที่ 27</option>
+                <option value="28">วันที่ 28</option><option value="29">วันที่ 29</option><option value="30">วันที่ 30</option>
+                <option value="31">วันที่ 31</option>
+              </select>
+              <select id="thMonth" aria-label="เลือกเดือนเกิด">
+                <option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option>
+                <option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6" selected>มิถุนายน</option>
+                <option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option>
+                <option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+              </select>
+              <input id="thYearBEInput" type="number" inputmode="numeric" min="2450" max="2575" value="2532" placeholder="พ.ศ. เช่น 2532" />
+            </div>
+          </div>
+
+          <div id="enBirthWrap" class="hidden">
+            <label for="enBirthDate">Date of Birth</label>
+            <input id="enBirthDate" type="date" value="1989-06-14" />
+          </div>
+
+          <div id="thTimeWrap">
+            <label for="thTime24">เวลาเกิด / เวลาที่สะดวกเช็ก (24 ชม. เติม : อัตโนมัติ)</label>
+            <input id="thTime24" type="text" inputmode="numeric" maxlength="5" placeholder="เช่น 2100 -> 21:00 (เว้นว่างได้)" />
+          </div>
+
+          <div id="enTimeWrap" class="hidden">
+            <label for="enTime">Birth / Check Time (Optional)</label>
+            <input id="enTime" type="time" value="21:00" />
+          </div>
+
+          <div>
+            <label for="focusTopic" id="lblFocus">เรื่องที่อยากโฟกัส</label>
+            <select id="focusTopic">
+              <option value="fortune">โชคลาภ & จังหวะเสี่ยงดวง</option>
+              <option value="work">การงาน & การเจรจา</option>
+              <option value="balance">ตั้งสติ & จัดสมดุลชีวิต</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category browser -->
+        <div style="margin-top: 14px;">
+          <h3 id="catHeading">หมวดหมู่ความฝันยอดนิยม (กดเลือกเพื่อเติมคำค้นหา)</h3>
+          <div class="cat-grid">
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันเห็นงูใหญ่')"><strong>สัตว์เลื้อยคลาน</strong><small>งูใหญ่ · งูรัด · งูกัด</small></button>
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันว่าจับปลา')"><strong>สัตว์น้ำ & ทรัพย์</strong><small>จับปลา · กุ้ง · ปู</small></button>
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันเห็นทอง')"><strong>เงินทอง & ของมีค่า</strong><small>ทอง · แหวน · เงินสด</small></button>
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันเห็นน้ำท่วม')"><strong>ธรรมชาติ & ไฟ</strong><small>น้ำท่วม · ฝน · ไฟไหม้</small></button>
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันเห็นพระ')"><strong>สิ่งศักดิ์สิทธิ์</strong><small>พระ · วัด · คนตาย</small></button>
+            <button type="button" class="cat-btn" onclick="pickDream('ฝันว่าฟันหัก')"><strong>ร่างกาย & เดินทาง</strong><small>ฟันหัก · ขับรถ</small></button>
+          </div>
+        </div>
+
+        <div id="dreamResult" class="result-card hidden"></div>
+        <div id="disclaimerBox" class="notice-box">
+          หมายเหตุ: ข้อมูลทำนายฝันและเลขมงคลอ้างอิงจากตำราความเชื่อและเลขศาสตร์ทั่วไปเพื่อความบันเทิงและวางแผนงบประมาณ ไม่ใช่การรับประกันผลรางวัลหรือความแม่นยำ 100%
+        </div>
+      </section>
+
+      <!-- 2. Smart Budget & Number Picker -->
+      <section class="card" id="budgetSection">
+        <div class="sec-head">
+          <h2 id="sec2Title">2. ตัวช่วยจัดงบ & คัดเลขกันบานปลาย</h2>
+          <span class="sub" id="sec2Hint">จำกัดเพดานงบก่อนตัดสินใจ</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="budgetAmt" id="lblBudget">งบประมาณที่มีต่องวด (บาท)</label>
+            <input id="budgetAmt" type="number" value="300" min="10" />
+          </div>
+          <div>
+            <label for="numCandidates" id="lblNums">เลขที่เล็งไว้ (คั่นด้วยลูกน้ำ)</label>
+            <input id="numCandidates" type="text" value="14, 29, 68, 79, 88" />
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" class="primary" id="btnBudget" onclick="runBudgetPlan()">จัดสรรวงเงินไม่ให้เกินงบ</button>
+        </div>
+        <div id="budgetResult" class="result-card hidden"></div>
+      </section>
+
+      <!-- 3. Separate Major Card: Period Hot / Trending / Restricted Numbers -->
+      <section class="card">
+        <div class="sec-head">
+          <h2 id="sec3Title">3. เลขเด่น เลขดัง เลขอั้น ประจำงวด</h2>
+          <span class="sub" id="roundMetaSub">งวดปัจจุบัน • แหล่งอ้างอิง: สรุปกระแสข่าวและแผงค้าประจำงวด</span>
+        </div>
+        <div class="trend-grid">
+          <div class="trend-card">
+            <strong id="lblHotCard">เลขเด่น & เลขดังประจำงวด</strong>
+            <div class="big-num" id="boardHotNums">24, 46, 83, 69, 246</div>
+            <div class="sub" style="margin-top: 6px;">ใช้เป็นข้อมูลประกอบการคัดเลข ไม่จำเป็นต้องตามทุกตัว</div>
+          </div>
+          <div class="trend-card restrict">
+            <strong id="lblRestrictCard">เลขอั้น & เลขกระแสแรง (ระวังงบบานปลาย)</strong>
+            <div class="big-num" id="boardRestrictNums">69, 96, 24, 42, 569, 924</div>
+            <div class="sub" style="margin-top: 6px; color: inherit;">* เงื่อนไขเลขอั้นหรือการจำกัดเรทต่างกันตามผู้ค้าและแต่ละช่องทาง</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HIDDEN ADMIN DASHBOARD -->
+    <section id="adminDashView" class="hidden">
+      <div class="card">
+        <h2>[แอดมิน] อัปเดตข้อมูลหัวข้อ 3 (เลขเด่น เลขดัง เลขอั้น)</h2>
+        <div class="grid-2">
+          <div><label for="roundLabel">งวดประจำวันที่</label><input id="roundLabel" type="text" value="งวดปัจจุบัน" /></div>
+          <div><label for="roundSource">แหล่งอ้างอิง / วันที่อัปเดต</label><input id="roundSource" type="text" value="สรุปกระแสข่าวและแผงค้าประจำงวด" /></div>
+          <div><label for="hotNumbers">เลขเด่น / เลขดังประจำงวด</label><input id="hotNumbers" type="text" value="24, 46, 83, 69, 246" /></div>
+          <div><label for="restrictedNumbers">เลขอั้น / เลขที่ควรระวัง</label><input id="restrictedNumbers" type="text" value="69, 96, 24, 42, 569, 924" /></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" class="primary" onclick="updateRoundBoard()">บันทึกข้อมูลลงหน้าข้อ 3</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>[แอดมิน] แดชบอร์ดสถิติคลิปสั้น & เตรียมยิง Ads</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="num" id="kpiViews">0</div><div class="sub">ยอดวิวรวม 3 ช่องทาง</div></div>
+          <div class="kpi"><div class="num" id="kpiReach">0</div><div class="sub">การเข้าถึงรวม (Reach)</div></div>
+          <div class="kpi"><div class="num" id="kpiUnlocks">0</div><div class="sub">จำนวนครั้งปลดล็อก</div></div>
+          <div class="kpi"><div class="num" id="kpiRev">0 บ.</div><div class="sub">รายได้ประเมิน (79 บ./ครั้ง)</div></div>
+        </div>
+        <div class="grid-2">
+          <div><label for="platSelect">แพลตฟอร์ม</label><select id="platSelect"><option>TikTok</option><option>Facebook Reels</option><option>YouTube Shorts</option></select></div>
+          <div><label for="clipTitle">ชื่อคลิป / Hook</label><input id="clipTitle" type="text" placeholder="เช่น ฝันเห็นงูใหญ่ตามวันเกิด" /></div>
+          <div><label for="clipViews">Views</label><input id="clipViews" type="number" value="1200" min="0" /></div>
+          <div><label for="clipReach">Reach</label><input id="clipReach" type="number" value="950" min="0" /></div>
+          <div><label for="clipClicks">Link Clicks</label><input id="clipClicks" type="number" value="65" min="0" /></div>
+          <div><label for="clipSales">Unlocks</label><input id="clipSales" type="number" value="7" min="0" /></div>
+        </div>
+        <div style="margin-top: 12px;"><button type="button" class="primary" onclick="addClipMetric()">บันทึกสถิติคลิป</button></div>
+        <table>
+          <thead><tr><th>ช่องทาง</th><th>คลิป / Hook</th><th>Views</th><th>Reach</th><th>CTR</th><th>ปลดล็อก</th><th>สถานะ Ads</th></tr></thead>
+          <tbody id="metricsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- UNLOCK MODAL -->
+  <div id="unlockModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>ปลดล็อกใช้งานเต็มรูปแบบ</h2>
+      <p class="sub">ไทย: ชำระ 79 บาท แล้วกรอกรหัส • International: Unlock ($3.99) & enter code.</p>
+      <label for="unlockCode">รหัสปลดล็อก (ทดสอบพิมพ์ <strong>LUCKY79</strong>)</label>
+      <input id="unlockCode" type="text" placeholder="LUCKY79" />
+      <div class="btn-row" style="margin-top: 14px; justify-content: flex-end;">
+        <button type="button" onclick="closeUnlockModal()">ปิด</button>
+        <button type="button" class="gold" onclick="confirmUnlock()">ยืนยันปลดล็อก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>เข้าสู่ระบบผู้ดูแล (Admin)</h2>
+      <label for="adminPass">รหัสแอดมิน (เริ่มต้น: <strong>ADMIN2026</strong>)</label>
+      <input id="adminPass" type="password" placeholder="กรอกรหัสแอดมิน" />
+      <div class="btn-row" style="margin-top: 14px; justify-content: flex-end;">
+        <button type="button" onclick="closeAdminModal()">ยกเลิก</button>
+        <button type="button" class="primary" onclick="verifyAdmin()">เข้าใช้งาน</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var lang = "th", isUnlocked = false, isAdmin = false, freeLeft = 2;
+    var lastDreamNumbers = "08, 83, 87, 165";
+    var monthsTH = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+    var clips = [
+      { plat: "TikTok", title: "ฝันเห็นงูใหญ่ตามวันเกิด + คุมงบ", views: 4200, reach: 3400, clicks: 210, sales: 8 },
+      { plat: "Facebook Reels", title: "เช็กเวลาเสี่ยงดวง + เลขเด่นงวดนี้", views: 2800, reach: 2150, clicks: 130, sales: 5 }
+    ];
+
+    var dreamDB = [
+      { keys: ["งูใหญ่","งูเหลือม","งูจงอาง","งูตัวใหญ่"], omen: "ลางดีปนเตือนสติ", title: "ฝันเห็นงูใหญ่ / งูเหลือม",
+        overview: "สื่อถึงพลังอำนาจ ผู้ใหญ่เกื้อหนุน หรือความรับผิดชอบที่ใหญ่ขึ้น แต่ให้ระวังคำพูดและอารมณ์",
+        work: "มีเกณฑ์ได้รับงานสำคัญหรือผู้ใหญ่หนุน ควรสรุปเงื่อนไขให้ชัด",
+        finance: "มีจังหวะรับทรัพย์แต่มีรายจ่ายแฝง ควรกันงบสำรองไว้ก่อน",
+        love: "คนมีคู่ต้องลดทิฐิ ส่วนคนโสดอาจเจอคนต่างวัยหรือต่างสไตล์",
+        nums: "08, 83, 87, 165" },
+      { keys: ["งูรัด","ถูกรัด","งูเลื้อย","งูเข้าบ้าน"], omen: "ลางแห่งการเปลี่ยนแปลง", title: "ฝันว่างูรัด / งูเลื้อยเข้าบ้าน",
+        overview: "สะท้อนการขยับขยายในที่อยู่อาศัยหรือความผูกพันที่แน่นขึ้น ต้องประคับประคองไม่ให้ตึงเกินไป",
+        work: "งานผูกกับทีมหรือคู่ค้าเดิมเป็นหลัก อย่ารับปากข้ามขั้น",
+        finance: "รายจ่ายผูกพันค่อนข้างชัด คุมเพดานงบไม่ให้ล้น",
+        love: "ความสัมพันธ์ลึกซึ้งขึ้นแต่ระวังความหึงหวงหรือความอึดอัด",
+        nums: "32, 56, 66, 568" },
+      { keys: ["งูกัด","โดนงูกัด","งูไล่"], omen: "เตือนให้รอบคอบ", title: "ฝันว่าโดนงูกัด / งูไล่",
+        overview: "เตือนเรื่องจุดรั่วไหลของงบ การสื่อสารคลาดเคลื่อน หรือเรื่องค้างคาที่ต้องรีบเคลียร์",
+        work: "ตรวจเอกสารและตัวเลขซ้ำก่อนส่งงาน",
+        finance: "เลี่ยงการเสี่ยงทุ่มหมดหน้าตัก งดให้ใครยืมเงินระยะสั้น",
+        love: "ระวังคำพูดประชดประชัน ทำให้เข้าใจผิดกันง่าย",
+        nums: "56, 65, 98, 459" },
+      { keys: ["งู","งูหลายตัว"], omen: "กลางๆ เน้นจัดระบบ", title: "ฝันเห็นงู / งูหลายตัว",
+        overview: "ข่าวสารและเรื่องจุกจิกเข้ามาพร้อมกัน ควรแยกเรื่องงาน เงิน และส่วนตัวออกจากกัน",
+        work: "จัดลำดับงานด่วนก่อนงานรอง จะลดความผิดพลาด",
+        finance: "กระจายงบย่อยๆ อย่าตามกระแสทุกตัว",
+        love: "มีเรื่องคุยกันเยอะ ฟังให้จบก่อนสรุป",
+        nums: "24, 79, 29, 675" },
+      { keys: ["น้ำ","น้ำท่วม","ฝน","ทะเล"], omen: "อารมณ์และการหมุนเวียน", title: "ฝันเห็นน้ำ / น้ำท่วม",
+        overview: "แทนกระแสเงินและอารมณ์ หากน้ำใสใจสงบจะคลี่คลาย แต่หากเชี่ยวให้ระวังค่าใช้จ่ายฉุกเฉิน",
+        work: "งานลื่นไหลแบบค่อยเป็นค่อยไป อย่าเร่งปิดดีลแบบฝืน",
+        finance: "เงินเข้าออกไว เหมาะกับการกันเงินสดเก็บแยก",
+        love: "อ่อนไหวง่าย ควรคุยกันด้วยเหตุผลมากกว่าอารมณ์",
+        nums: "18, 28, 68, 818" },
+      { keys: ["ทอง","เงิน","แหวน","สร้อย"], omen: "ความคาดหวัง & วางแผน", title: "ฝันเห็นทอง / เงินทอง",
+        overview: "มักสะท้อนคุณค่า โอกาส หรือความกดดันเรื่องการเงิน ต้องยึดงบจริงเป็นหลัก",
+        work: "มีโอกาสต่อรองผลตอบแทน แต่อิงผลงานที่วัดได้",
+        finance: "ระวังซื้อของตามอารมณ์หรือเกินงบที่ตั้งไว้",
+        love: "ใส่ใจรายละเอียดเล็กๆ น้อยๆ จะช่วยลดช่องว่าง",
+        nums: "79, 89, 99, 789" },
+      { keys: ["คนตาย","ศพ","งานศพ"], omen: "จบเก่าเริ่มใหม่", title: "ฝันเห็นคนตาย / งานศพ",
+        overview: "สื่อถึงการหมดเคราะห์หรือการปิดจ็อบเก่าเพื่อเปิดรอบใหม่ พร้อมทบทวนความกตัญญู",
+        work: "เหมาะกับการปิดงานค้างหรือปรับระบบเก่า",
+        finance: "มีเกณฑ์ได้คืนหรือเคลียร์หนี้สินบางส่วน",
+        love: "ให้อภัยเรื่องเก่าๆ จะทำให้ใจเบาขึ้น",
+        nums: "04, 10, 83, 404" },
+      { keys: ["ฟัน","ฟันหัก","ฟันหลุด"], omen: "เตือนเรื่องคำพูด/ภาระ", title: "ฝันว่าฟันหัก / ฟันหลุด",
+        overview: "มักโยงถึงการเปลี่ยนผ่านในครอบครัว ภาระที่ต้องแบก หรือคำพูดที่ต้องระวัง",
+        work: "ระวังความเข้าใจผิดกับคนรอบข้างเรื่องขอบเขตงาน",
+        finance: "สำรองงบซ่อมแซมบ้าน รถ หรือสุขภาพ",
+        love: "พูดตรงได้แต่อย่าแรงเกินไป",
+        nums: "06, 60, 68, 068" },
+      { keys: ["พระ","วัด","หลวงพ่อ","สวดมนต์"], omen: "ลางดี มีสติคุ้มครอง", title: "ฝันเห็นพระ / วัด",
+        overview: "เป็นสัญญาณให้ตั้งสติ ทำบุญหรือช่วยเหลือคนรอบตัวตามกำลัง จะช่วยให้ตัดสินใจนิ่งขึ้น",
+        work: "มีผู้ใหญ่แนะนำทางออกที่ดีในเรื่องที่ติดขัด",
+        finance: "ได้โชคแบบพอดีตัว ควรแบ่งทำบุญ/เก็บออมส่วนหนึ่ง",
+        love: "บรรยากาศสงบ ร่มเย็น เข้าใจกันมากขึ้น",
+        nums: "29, 79, 95, 795" },
+      { keys: ["ปลา","จับปลา","กุ้ง"], omen: "ลางดี มีจังหวะเก็บเกี่ยว", title: "ฝันว่าจับปลา / สัตว์น้ำ",
+        overview: "สื่อถึงผลลัพธ์จากความพยายามที่เริ่มเห็นทรง หากจับได้มากแสดงว่าต้องวางแผนเก็บให้เป็นระบบ",
+        work: "งานมีโอกาสสร้างยอดหรือลูกค้าใหม่",
+        finance: "มีจังหวะรับทรัพย์เสริม คุมต้นทุนให้ดี",
+        love: "น่าเอ็นดู มีเสน่ห์ในแบบเรียบง่าย",
+        nums: "09, 89, 80, 809" },
+      { keys: ["ไฟ","ไฟไหม้","เปลวไฟ"], omen: "พลังแรง ระวังวู่วาม", title: "ฝันเห็นไฟ / ไฟไหม้",
+        overview: "แทนพลังความกระตือรือร้นหรือความเร่งด่วน แต่ต้องคุมอุณหภูมิอารมณ์และความเสี่ยง",
+        work: "งานเร่งด่วนเข้ามาพร้อมกัน แบ่งคิวให้ชัด",
+        finance: "ระวังใช้จ่ายเกินตัวเพราะอารมณ์ชั่ววูบ",
+        love: "รักแรงแต่ก็งอนไว หาเวลาพักใจร่วมกัน",
+        nums: "38, 84, 90, 384" }
+    ];
+
+    function initAutoColonTimeInput() {
+      var el = document.getElementById("thTime24");
+      el.addEventListener("input", function (e) {
+        var digits = String(el.value || "").replace(/\D/g, "").slice(0, 4);
+        if (digits.length === 2 && e.inputType !== "deleteContentBackward") el.value = digits + ":";
+        else if (digits.length > 2) el.value = digits.slice(0, 2) + ":" + digits.slice(2);
+        else el.value = digits;
+      });
+    }
+
+    function pickDream(text) {
+      document.getElementById("dreamInput").value = text;
+      runDreamReading();
+    }
+
+    function matchDream(raw) {
+      var t = String(raw || "").toLowerCase();
+      for (var i = 0; i < dreamDB.length; i++) {
+        for (var j = 0; j < dreamDB[i].keys.length; j++) {
+          if (t.indexOf(dreamDB[i].keys[j].toLowerCase()) !== -1) return dreamDB[i];
+        }
+      }
+      return null;
+    }
+
+    function parse24h(raw) {
+      var v = String(raw || "").trim();
+      if (!v || v === ":") return { ok: true, val: "" };
+      var m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(v);
+      return m ? { ok: true, val: m[1] + ":" + m[2] } : { ok: false, val: "" };
+    }
+
+    function calcSeed(str) {
+      var s = 0;
+      for (var i = 0; i < str.length; i++) s += str.charCodeAt(i) * (i + 1);
+      return s;
+    }
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function pad3(n) { return n < 10 ? "00" + n : (n < 100 ? "0" + n : String(n)); }
+
+    function renderQuota() {
+      var el = document.getElementById("quotaText");
+      el.textContent = lang === "th"
+        ? (isUnlocked ? "ปลดล็อกใช้งานเต็มรูปแบบแล้ว (ไม่จำกัดรอบ)" : "โควตาทดลองฟรีวันนี้: เหลือ " + freeLeft + " / 2 ครั้ง")
+        : (isUnlocked ? "Full Access Unlocked (Unlimited)" : "Free trials left today: " + freeLeft + " / 2");
+    }
+
+    function consumeQuota() {
+      if (isUnlocked) return true;
+      if (freeLeft > 0) { freeLeft -= 1; renderQuota(); return true; }
+      openUnlockModal();
+      return false;
+    }
+
+    function runDreamReading() {
+      if (lang === "th") {
+        var yBE = Number(document.getElementById("thYearBEInput").value);
+        if (!yBE || yBE < 2450 || yBE > 2575) { alert("กรุณากรอกปี พ.ศ. เช่น 2532 ครับ"); return; }
+        var tCheck = parse24h(document.getElementById("thTime24").value);
+        if (!tCheck.ok) { alert("กรุณากรอกเวลาแบบ 24 ชม. เช่น 21:00 หรือเว้นว่างไว้ครับ"); return; }
+      }
+      if (!consumeQuota()) return;
+
+      var dream = String(document.getElementById("dreamInput").value || "").trim() || (lang === "th" ? "ความฝันทั่วไป" : "General dream");
+      var focus = document.getElementById("focusTopic").value;
+      var dateLabel, timeLabel, seedKey;
+
+      if (lang === "th") {
+        var d = Number(document.getElementById("thDay").value);
+        var m = Number(document.getElementById("thMonth").value);
+        var yBE2 = Number(document.getElementById("thYearBEInput").value);
+        var t2 = parse24h(document.getElementById("thTime24").value).val;
+        dateLabel = d + " " + monthsTH[m - 1] + " พ.ศ. " + yBE2;
+        timeLabel = t2 ? (t2 + " น.") : "ไม่ได้ระบุเวลา";
+        seedKey = dream + "|" + d + "/" + m + "/" + (yBE2 - 543) + "|" + (t2 || "no-time") + "|" + focus;
+      } else {
+        dateLabel = document.getElementById("enBirthDate").value || "1990-01-01";
+        timeLabel = document.getElementById("enTime").value || "no-time";
+        seedKey = dream + "|" + dateLabel + "|" + timeLabel + "|" + focus;
+      }
+
+      var seed = calcSeed(seedKey);
+      var startH = 7 + (seed % 14);
+      var winStr = pad2(startH) + ":15 - " + pad2((startH + 1) % 24) + ":45";
+      var f1 = pad2(10 + (seed % 89)), f2 = pad2(10 + ((seed * 3) % 89)), f3 = pad3(100 + (seed % 899));
+      var matched = matchDream(dream);
+      lastDreamNumbers = (matched ? matched.nums + ", " : "") + f1 + ", " + f2;
+
+      var box = document.getElementById("dreamResult");
+      box.classList.remove("hidden");
+
+      if (lang === "th") {
+        var title = matched ? matched.title : ("ผลทำนาย: " + dream);
+        var omen = matched ? matched.omen : "กลางๆ เน้นสติ";
+        var overview = matched ? matched.overview : "สื่อถึงจังหวะการทบทวนแผนงานและจัดลำดับความสำคัญก่อนตัดสินใจ";
+        var work = matched ? matched.work : "สื่อสารขอบเขตงานให้ชัดก่อนลงมือ";
+        var finance = matched ? matched.finance : "ตั้งงบประมาณล่วงหน้าและไม่ตามกระแสเกินตัว";
+        var love = matched ? matched.love : "รับฟังกันมากขึ้น ลดความเร่งรีบ";
+
+        box.innerHTML =
+          '<div class="result-top"><strong>' + title + '</strong><span class="omen-pill">' + omen + '</span></div>' +
+          '<div class="sub">วันเกิด: <strong>' + dateLabel + '</strong> • เวลา: <strong>' + timeLabel + '</strong></div>' +
+          '<p style="margin:10px 0 6px;">' + overview + '</p>' +
+          '<div class="aspects">' +
+            '<div class="aspect"><strong>การงาน</strong><br/>' + work + '</div>' +
+            '<div class="aspect"><strong>การเงิน / โชคลาภ</strong><br/>' + finance + '</div>' +
+            '<div class="aspect"><strong>ความรัก</strong><br/>' + love + '</div>' +
+          '</div>' +
+          '<div class="num-strip">' +
+            '<span>เลขเด่น:</span>' +
+            (matched ? '<span class="num-tag">' + matched.nums + '</span>' : '') +
+            '<span class="num-tag">' + f1 + '</span><span class="num-tag">' + f2 + '</span><span class="num-tag">' + f3 + '</span>' +
+            '<span style="margin-left:auto;">เวลาเสี่ยงดวง: <strong>' + winStr + ' น.</strong></span>' +
+            '<button type="button" class="primary" onclick="sendNumbersToBudget()">ส่งเลขไปจัดงบ</button>' +
+          '</div>';
+      } else {
+        box.innerHTML =
+          '<div class="result-top"><strong>' + dream + '</strong><span class="omen-pill">DOB ' + dateLabel + '</span></div>' +
+          '<div class="num-strip">' +
+            '<span>Lucky:</span><span class="num-tag">' + f1 + '</span><span class="num-tag">' + f2 + '</span><span class="num-tag">' + f3 + '</span>' +
+            '<span style="margin-left:auto;">Window: <strong>' + winStr + '</strong></span>' +
+          '</div>';
+      }
+    }
+
+    function sendNumbersToBudget() {
+      document.getElementById("numCandidates").value = lastDreamNumbers;
+      document.getElementById("budgetSection").scrollIntoView({ behavior: "smooth" });
+      runBudgetPlan();
+    }
+
+    function runBudgetPlan() {
+      if (!consumeQuota()) return;
+      var total = Math.max(10, Number(document.getElementById("budgetAmt").value) || 100);
+      var raw = String(document.getElementById("numCandidates").value || "").split(",");
+      var list = [];
+      for (var i = 0; i < raw.length && list.length < 6; i++) {
+        var v = raw[i].trim();
+        if (v) list.push(v);
+      }
+      if (!list.length) list = ["19", "79"];
+      var per = Math.max(1, Math.floor(total / list.length));
+      var rem = total - per * list.length;
+      var box = document.getElementById("budgetResult");
+      box.classList.remove("hidden");
+      box.innerHTML = lang === "th"
+        ? '<strong>แผนคุมงบ (เพดาน ' + total + ' บาท):</strong> คัด ' + list.length + ' รายการ (<strong>' + list.join(", ") + '</strong>) เฉลี่ยประมาณ <strong>' + per + ' บาท</strong> กันสำรอง <strong>' + rem + ' บาท</strong>'
+        : '<strong>Budget Cap (' + total + '):</strong> ' + list.length + ' items (<strong>' + list.join(", ") + '</strong>) ~<strong>' + per + '</strong> each, buffer <strong>' + rem + '</strong>.';
+    }
+
+    function toggleLang() {
+      lang = lang === "th" ? "en" : "th";
+      document.documentElement.lang = lang;
+      var isTH = lang === "th";
+      document.getElementById("thBirthWrap").classList.toggle("hidden", !isTH);
+      document.getElementById("enBirthWrap").classList.toggle("hidden", isTH);
+      document.getElementById("thTimeWrap").classList.toggle("hidden", !isTH);
+      document.getElementById("enTimeWrap").classList.toggle("hidden", isTH);
+      document.getElementById("disclaimerBox").classList.toggle("hidden", !isTH);
+      document.getElementById("btnDream").textContent = isTH ? "ทำนายฝันเลย" : "Decode Dream";
+      document.getElementById("sec1Title").textContent = isTH ? "1. ทำนายฝันตามวันเกิด + เวลาเสี่ยงดวง + เลขมงคล" : "1. Birthdate Dream Decoder & Lucky Window";
+      document.getElementById("sec2Title").textContent = isTH ? "2. ตัวช่วยจัดงบ & คัดเลขกันบานปลาย" : "2. Smart Budget & Number Capping";
+      document.getElementById("sec3Title").textContent = isTH ? "3. เลขเด่น เลขดัง เลขอั้น ประจำงวด" : "3. Period Hot & Restricted Numbers";
+      renderQuota();
+    }
+
+    function openUnlockModal() { document.getElementById("unlockModal").classList.add("open"); }
+    function closeUnlockModal() { document.getElementById("unlockModal").classList.remove("open"); }
+    function confirmUnlock() {
+      var c = String(document.getElementById("unlockCode").value || "").trim().toUpperCase();
+      if (c === "LUCKY79" || c === "VIP") { isUnlocked = true; renderQuota(); closeUnlockModal(); }
+      else alert("ลองพิมพ์ LUCKY79 ครับ");
+    }
+
+    function openAdminModal() { document.getElementById("adminModal").classList.add("open"); }
+    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+    function verifyAdmin() {
+      if (String(document.getElementById("adminPass").value || "").trim() === "ADMIN2026") {
+        isAdmin = true; closeAdminModal();
+        document.getElementById("adminDashView").classList.remove("hidden");
+        document.getElementById("exitAdminBtn").classList.remove("hidden");
+        document.getElementById("adminLoginBtn").classList.add("hidden");
+        renderDashboard();
+      } else alert("รหัสไม่ถูกต้อง (ADMIN2026)");
+    }
+    function exitAdmin() {
+      isAdmin = false;
+      document.getElementById("adminDashView").classList.add("hidden");
+      document.getElementById("exitAdminBtn").classList.add("hidden");
+      document.getElementById("adminLoginBtn").classList.remove("hidden");
+    }
+
+    function updateRoundBoard() {
+      document.getElementById("roundMetaSub").textContent =
+        (document.getElementById("roundLabel").value || "งวดปัจจุบัน") + " • แหล่งอ้างอิง: " + (document.getElementById("roundSource").value || "-");
+      document.getElementById("boardHotNums").textContent = document.getElementById("hotNumbers").value || "-";
+      document.getElementById("boardRestrictNums").textContent = document.getElementById("restrictedNumbers").value || "-";
+      alert("อัปเดตหน้าข้อ 3 แล้วครับ");
+    }
+
+    function addClipMetric() {
+      clips.unshift({
+        plat: document.getElementById("platSelect").value,
+        title: document.getElementById("clipTitle").value || "คลิปสายมู",
+        views: Math.max(0, Number(document.getElementById("clipViews").value) || 0),
+        reach: Math.max(0, Number(document.getElementById("clipReach").value) || 0),
+        clicks: Math.max(0, Number(document.getElementById("clipClicks").value) || 0),
+        sales: Math.max(0, Number(document.getElementById("clipSales").value) || 0)
+      });
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      if (!isAdmin) return;
+      var v = 0, r = 0, s = 0, html = "";
+      for (var i = 0; i < clips.length; i++) {
+        var c = clips[i]; v += c.views; r += c.reach; s += c.sales;
+        var ctr = c.views > 0 ? ((c.clicks / c.views) * 100).toFixed(1) + "%" : "0.0%";
+        var ready = (c.reach >= 2000 && c.sales >= 5) ? "พร้อมยิง Ads" : "เก็บข้อมูลเพิ่ม";
+        html += "<tr><td>" + c.plat + "</td><td>" + c.title + "</td><td>" + c.views.toLocaleString() + "</td><td>" + c.reach.toLocaleString() + "</td><td>" + ctr + "</td><td>" + c.sales + "</td><td><span class='badge'>" + ready + "</span></td></tr>";
+      }
+      document.getElementById("kpiViews").textContent = v.toLocaleString();
+      document.getElementById("kpiReach").textContent = r.toLocaleString();
+      document.getElementById("kpiUnlocks").textContent = s.toLocaleString();
+      document.getElementById("kpiRev").textContent = (s * 79).toLocaleString() + " บ.";
+      document.getElementById("metricsBody").innerHTML = html;
+    }
+
+    initAutoColonTimeInput();
+    renderQuota();
+  </script>
+</body>
+</html>
