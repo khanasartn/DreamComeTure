@@ -13,9 +13,7 @@
       --ink: #f6f3ff;
       --muted: #b8aedf;
       --lav: #d9ceff;
-      --accent: #a78bfa;
       --border: rgba(217, 206, 255, 0.2);
-      --ok-bg: #23164d;
       --warn-bg: #361538;
       --warn-ink: #fda4af;
     }
@@ -38,39 +36,21 @@
       box-shadow: 0 24px 60px rgba(19, 11, 46, 0.35);
     }
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+    .brand { font-size: 22px; font-weight: 800; color: #fff; }
     .sub { font-size: 13.5px; color: var(--muted); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--ink);
-      cursor: pointer;
+    button, a.share-link {
+      font-family: inherit; font-size: 14.5px; font-weight: 700; padding: 10px 14px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     button.lav { background: var(--lav); color: var(--app-bg); border-color: var(--lav); }
     button.ghost { background: transparent; color: var(--muted); font-size: 13px; padding: 7px 12px; }
 
-    .search-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
+    .search-panel { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
     .search-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .search-row input { flex: 1 1 240px; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
@@ -82,20 +62,12 @@
       padding: 12px 16px; margin-bottom: 14px; color: var(--lav); font-weight: 700;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
     .sec-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
     h2 { margin: 0; font-size: 19px; color: #fff; }
-    h3 { margin: 0 0 6px; font-size: 16px; color: var(--lav); }
-
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--lav); }
@@ -104,24 +76,26 @@
       border-radius: 12px; border: 1px solid var(--border); background: #100926; color: #fff;
     }
 
-    /* Sanook-style result layout inside dark Advisor UI */
     .result-sheet {
-      margin-top: 16px;
-      background: linear-gradient(180deg, #faf7ff 0%, #f1ebff 100%);
-      color: #1b1236;
-      border-radius: 20px;
-      padding: 20px;
-      border: 2px solid var(--lav);
+      margin-top: 16px; background: linear-gradient(180deg, #faf7ff 0%, #f1ebff 100%);
+      color: #1b1236; border-radius: 20px; padding: 20px; border: 2px solid var(--lav);
     }
-    .result-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+    .result-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
     @media (max-width: 720px) { .result-grid { grid-template-columns: 1fr; } }
-    .lucky-box {
-      background: #fff; border: 1px solid #d8cbfa; border-radius: 16px;
-      padding: 16px; text-align: center;
+    .intro-box {
+      background: #ffffff; border-left: 4px solid #5b21b6; border-radius: 12px;
+      padding: 12px 14px; margin: 10px 0 14px; line-height: 1.7;
     }
-    .lucky-nums { font-size: 24px; font-weight: 800; color: #2b1464; letter-spacing: 6px; margin: 10px 0; }
+    .lucky-box { background: #fff; border: 1px solid #d8cbfa; border-radius: 16px; padding: 16px; text-align: center; }
+    .lucky-nums { font-size: 24px; font-weight: 800; color: #2b1464; letter-spacing: 5px; margin: 10px 0; }
     .bullet-list { margin: 6px 0 12px; padding-left: 20px; }
-    .bullet-list li { margin-bottom: 4px; }
+    .bullet-list li { margin-bottom: 5px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .action-bar button, .action-bar a.share-link {
+      background: #2b1464; color: #f6f3ff; border-color: #2b1464; font-size: 13.5px; padding: 8px 12px;
+    }
+    .action-bar button.sec { background: #ede9fe; color: #2b1464; border-color: #c4b5fd; }
+    .toast { font-size: 13px; font-weight: 700; color: #4c1d95; min-height: 20px; margin-top: 8px; }
 
     .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .trend-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
@@ -146,7 +120,7 @@
     <header class="topbar">
       <div>
         <div class="brand" id="appTitle">Advisor · ฝันพยากรณ์</div>
-        <div class="sub" id="appSub">ตำราทำนายฝันบอกเหตุร้าย-ดี & ตัวเลขนำโชค • โหมดดูเฉพาะฝันได้</div>
+        <div class="sub" id="appSub">ตำราทำนายฝันบอกเหตุร้าย-ดี & ตัวเลขนำโชค • แชร์และคัดลอกง่ายบนมือถือ</div>
       </div>
       <div class="btn-row">
         <button type="button" class="ghost" onclick="toggleLang()">EN / ไทย</button>
@@ -180,7 +154,6 @@
     </div>
 
     <main id="userView">
-      <!-- 1. Dream + Optional Birthdate Toggle -->
       <section class="card">
         <div class="sec-head">
           <h2 id="sec1Title">1. ข้อมูลประกอบการทำนายฝัน</h2>
@@ -228,11 +201,10 @@
 
         <div id="dreamResult" class="result-sheet hidden"></div>
         <div class="notice">
-          อ้างอิงกรอบการตีความเหตุร้าย-ดีและตัวเลขตามแนวตำรา "ฝันพยากรณ์" เพื่อความบันเทิงและวางแผนงบประมาณ ไม่ใช่การรับประกันผลรางวัล
+          อ้างอิงกรอบการตีความเหตุร้าย-ดีและตัวเลขตามแนวตำราความเชื่อทั่วไป เพื่อความบันเทิงและวางแผนงบประมาณ ไม่ใช่การรับประกันผลรางวัล
         </div>
       </section>
 
-      <!-- 2. Budget Helper -->
       <section class="card" id="budgetSection">
         <div class="sec-head"><h2>2. ตัวช่วยจัดงบ & คัดเลขกันบานปลาย</h2></div>
         <div class="grid-2">
@@ -243,7 +215,6 @@
         <div id="budgetResult" class="result-sheet hidden" style="padding:14px;"></div>
       </section>
 
-      <!-- 3. Period Hot & Restricted -->
       <section class="card">
         <div class="sec-head">
           <h2>3. เลขเด่น เลขดัง เลขอั้น ประจำงวด</h2>
@@ -262,7 +233,6 @@
       </section>
     </main>
 
-    <!-- HIDDEN ADMIN DASHBOARD -->
     <section id="adminDashView" class="hidden">
       <div class="card">
         <h2>[แอดมิน] อัปเดตข้อมูลหัวข้อ 3</h2>
@@ -300,7 +270,6 @@
     </section>
   </div>
 
-  <!-- MODALS -->
   <div id="unlockModal" class="modal-backdrop">
     <div class="modal">
       <h2>ปลดล็อกตัวเต็ม</h2>
@@ -328,58 +297,67 @@
 
   <script>
     var lang = "th", isUnlocked = false, isAdmin = false, freeLeft = 2, showDob = true;
-    var lastNums = "1, 3, 13, 31, 83";
+    var lastNums = "1, 3, 13, 31, 83", lastReadingText = "";
     var monthsTH = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
     var clips = [{ plat: "TikTok", title: "ฝันเห็นคนฝากลูก + เลขเด่น", views: 4200, reach: 3400, clicks: 210, sales: 8 }];
 
-    // ตำราฝันพยากรณ์ (โครงสร้างเหตุร้าย-ดี + สิ่งที่ควรทำ/ระวัง + เลขนำโชค)
     var dreamDB = [
       { keys: ["ฝากลูก","คนฝากลูก","อุ้มเด็ก"], title: "คนฝากลูก",
-        summary: "การฝันว่ามีคนนำลูกมาฝาก สื่อถึงภาระ หน้าที หรือความไว้วางใจที่ได้รับมอบหมาย แม้เพิ่มความรับผิดชอบในระยะแรกแต่สามารถต่อยอดเป็นความก้าวหน้าได้หากจัดการอย่างรอบคอบ",
+        intro: "ภาพรวมของความฝันนี้มักผุดขึ้นในช่วงที่ชีวิตกำลังมีบทบาทใหม่หรือคนรอบข้างฝากความหวังไว้กับคุณ สัญลักษณ์ของเด็กไม่ได้หมายถึงภาระที่เลวร้ายเสมอไป แต่สะท้อนจุดเปลี่ยนที่ต้องใช้ความนิ่งและการวางแผนเป็นตัวประคอง",
+        summary: "สื่อถึงภาระ หน้าที่ หรือความไว้วางใจที่ได้รับมอบหมาย แม้เพิ่มความรับผิดชอบในระยะแรกแต่ต่อยอดเป็นความก้าวหน้าได้หากจัดการอย่างรอบคอบ",
         doList: ["พิจารณาความพร้อมและขอบเขตของตนเองก่อนรับปาก", "จัดลำดับความสำคัญของงานใหม่ควบคู่กับงานเดิม"],
         avoidList: ["แบกรับภาระแทนผู้อื่นจนกระทบเวลาส่วนตัว", "ละเลยการคุยเงื่อนไขให้ชัดเจนตั้งแต่ต้น"],
         nums: "1, 3, 13, 31, 83" },
       { keys: ["งูใหญ่","งูเหลือม","งูจงอาง"], title: "ฝันเห็นงูใหญ่ / งูเหลือม",
+        intro: "ความฝันเกี่ยวกับงูใหญ่ในภาพรวมมักเกี่ยวข้องกับอำนาจ บารมี หรือสถานการณ์ที่ใหญ่กว่าตัวเราในปัจจุบัน ทำให้รู้สึกทั้งเกรงใจและตื่นตัวไปพร้อมกัน ก่อนจะตีความเป็นโชคหรือเคราะห์ ควรดูจังหวะอารมณ์ของตัวเองในช่วงนี้เป็นหลัก",
         summary: "ตามตำราฝันพยากรณ์สื่อถึงผู้ใหญ่หรืออำนาจที่เข้ามาเกี่ยวข้อง มีทั้งเกณฑ์เกื้อหนุนและแรงกดดันที่ต้องคุมสติ",
         doList: ["สรุปข้อตกลงเป็นลายลักษณ์อักษร", "เผื่อเวลาและงบสำรองสำหรับเรื่องเร่งด่วน"],
         avoidList: ["รับปากเรื่องใหญ่โดยไม่เช็กเงื่อนไข", "ตอบโต้ด้วยอารมณ์ในที่ประชุม"],
         nums: "08, 83, 87, 165" },
       { keys: ["งูรัด","ถูกรัด"], title: "ฝันว่างูรัด",
+        intro: "บริบทของการถูกรัดมักสะท้อนความผูกพันที่แน่นเกินไปหรือความกดดันที่กำลังบีบให้ต้องตัดสินใจ ภาพในฝันจึงทำหน้าที่เตือนให้กลับมาหายใจให้โล่งและจัดระยะห่างของเรื่องต่างๆ ให้พอดี",
         summary: "สะท้อนความผูกพันหรือความใกล้ชิดที่ตึงตัวขึ้น ต้องประคับประคองความสัมพันธ์และภาระผูกพันไม่ให้ล้น",
         doList: ["สื่อสารความคาดหวังให้ตรงกัน", "แบ่งสัดส่วนเวลาพักผ่อนให้ชัด"],
         avoidList: ["เก็บความอึดอัดไว้จนระเบิดทีเดียว", "ผูกมัดงบระยะยาวเกินกำลัง"],
         nums: "32, 56, 66, 568" },
       { keys: ["งูกัด","โดนงูกัด"], title: "ฝันว่าโดนงูกัด",
+        intro: "ฝันลักษณะนี้มักเกิดตอนที่จิตใต้สำนึกจับสัญญาณความระแวง ความเร่งรีบ หรือจุดเล็กๆ ที่อาจบานปลายได้หากปล่อยผ่าน จึงเหมาะกับการชะลอจังหวะและตรวจเช็กรายละเอียดรอบตัว",
         summary: "เตือนเรื่องจุดรั่วไหลของการใช้จ่ายหรือคำพูดที่กระทบความไว้ใจ ควรตรวจทานรายละเอียดก่อนตัดสินใจ",
         doList: ["ตรวจยอดเงินและเอกสารซ้ำ", "วางเพดานงบก่อนทำรายการ"],
         avoidList: ["เสี่ยงทุ่มหมดหน้าตัก", "ให้ยืมเงินระยะสั้นแบบไม่มีกำหนดคืน"],
         nums: "56, 65, 98, 459" },
       { keys: ["ทอง","เงิน","แหวน"], title: "ฝันเห็นทอง / เงินทอง",
+        intro: "ของมีค่าในความฝันมักสะท้อนทั้งความคาดหวัง ความมั่นคงที่อยากได้ และความตึงเครียดเรื่องการหมุนเวียนเงิน ภาพรวมจึงชวนให้มองความคุ้มค่าในโลกความจริงควบคู่กับกำลังใจ",
         summary: "มักสะท้อนความคาดหวังหรือโอกาสทางการเงิน แต่ควรแยกความอยากได้ออกจากงบประมาณจริง",
         doList: ["กันเงินออมก่อนแบ่งงบเสี่ยงโชค", "เปรียบเทียบความคุ้มค่าก่อนซื้อ"],
         avoidList: ["ซื้อของตามอารมณ์ชั่ววูบ", "ตามกระแสเกินกำลัง"],
         nums: "79, 89, 99, 789" },
       { keys: ["น้ำท่วม","น้ำ","ฝน"], title: "ฝันเห็นน้ำท่วม / สายน้ำ",
+        intro: "น้ำในความฝันเป็นตัวแทนของอารมณ์และกระแสเหตุการณ์ที่ไหลเข้ามาพร้อมกัน หากเห็นภาพรวมของระดับน้ำได้ชัด แปลว่าคุณยังมีพื้นที่ตั้งหลักก่อนปล่อยให้สถานการณ์พาไป",
         summary: "แทนการหมุนเวียนของอารมณ์และกระแสเงิน หากคุมจังหวะได้จะคลี่คลายไปในทางที่ตั้งใจ",
         doList: ["สำรองสภาพคล่องไว้กับตัว", "จัดคิวงานที่ค้างให้เสร็จทีละเรื่อง"],
         avoidList: ["เร่งปิดดีลแบบฝืน", "ปล่อยให้งานค้างสะสม"],
         nums: "18, 28, 68, 818" },
       { keys: ["คนตาย","ศพ"], title: "ฝันเห็นคนตาย",
+        intro: "แม้บรรยากาศจะชวนใจหาย แต่ในเชิงตำราฝันมักเป็นสัญลักษณ์ของการปิดฉากบางช่วงเวลาเพื่อเปิดหน้าใหม่ ภาพรวมจึงเน้นการทบทวนความทรงจำ การให้อภัย และการวางแผนถัดไป",
         summary: "สื่อถึงการปิดจ็อบเก่าหรือการเปลี่ยนผ่านรอบชีวิต เหมาะกับการทบทวนความกตัญญูและวางแผนใหม่",
         doList: ["เคลียร์ภาระค้างคาให้จบ", "ทำบุญหรือช่วยคนรอบตัวตามกำลัง"],
         avoidList: ["ยึดติดกับความผิดพลาดเดิม", "เปิดโปรเจกต์ใหม่ซ้อนหลายตัว"],
         nums: "04, 10, 83, 404" },
       { keys: ["ฟันหัก","ฟันหลุด","ฟัน"], title: "ฝันว่าฟันหัก / ฟันหลุด",
+        intro: "ความฝันเรื่องฟันมักเชื่อมโยงกับความกังวลเรื่องภาพลักษณ์ คำพูด หรือการเปลี่ยนแปลงในครอบครัว ภาพรวมจึงย้ำให้ดูแลทั้งสุขภาพกายและจังหวะการสื่อสาร",
         summary: "โยงถึงการเปลี่ยนผ่านในครอบครัวและคำพูดที่ต้องระวัง ควรดูแลสุขภาพและขอบเขตการสื่อสาร",
         doList: ["ตรวจเช็กสุขภาพและค่าใช้จ่ายประจำ", "พูดตรงอย่างสุภาพและมีเหตุผล"],
         avoidList: ["ประชดประชันในจังหวะตึงเครียด", "ละเลยสัญญาณเตือนของร่างกาย"],
         nums: "06, 60, 68, 068" },
       { keys: ["พระ","วัด"], title: "ฝันเห็นพระ / วัด",
+        intro: "ฉากของวัดหรือพระมักปรากฏในวันที่ใจต้องการที่พักพิงและมุมมองที่สงบขึ้น ภาพรวมจึงเป็นช่วงที่เหมาะกับการลดเสียงรบกวนรอบตัวแล้วค่อยตัดสินใจเรื่องสำคัญ",
         summary: "เป็นสัญญาณให้ตั้งสติและลดความเร่งรีบ ช่วยให้มองเห็นทางออกที่สมดุลมากขึ้น",
         doList: ["ขอคำปรึกษาจากผู้ใหญ่ที่ไว้ใจ", "แบ่งสัดส่วนทำบุญตามกำลัง"],
         avoidList: ["ตัดสินใจใหญ่ตอนเหนื่อยล้า", "ใช้ความเชื่อแทนการวางแผน"],
         nums: "29, 79, 95, 795" },
       { keys: ["จับปลา","ปลา"], title: "ฝันว่าจับปลา",
+        intro: "การจับปลาในฝันสื่อถึงความพยายามที่กำลังจะแปรรูปเป็นผลลัพธ์ ภาพรวมจึงชวนให้ดูว่าเรามีเครื่องมือและระบบรองรับพร้อมหรือยังก่อนจะรับงานเพิ่ม",
         summary: "สื่อถึงจังหวะเก็บเกี่ยวผลลัพธ์จากสิ่งที่ลงแรงไว้ หากมีระบบรองรับจะต่อยอดได้ง่าย",
         doList: ["เก็บข้อมูลลูกค้าหรือยอดขายให้เป็นระบบ", "รักษามาตรฐานสินค้าให้คงที่"],
         avoidList: ["ขยายใหญ่เกินกำลังสต็อก", "ลืมคำนวณต้นทุนแฝง"],
@@ -451,6 +429,7 @@
       var dream = String(document.getElementById("dreamInput").value || "").trim() || "คนฝากลูก";
       var m = matchDream(dream);
       var title = m ? m.title : dream;
+      var intro = m ? m.intro : "ภาพรวมของความฝันนี้สะท้อนจังหวะความคิดและสถานการณ์ที่กำลังก่อตัวขึ้นในชีวิตประจำวัน ก่อนจะตัดสินใจลงมือทำสิ่งใด ควรอ่านแก่นความหมายให้ครบทั้งสองด้านเพื่อตั้งหลักให้มั่น";
       var summary = m ? m.summary : "การฝันถึงเรื่องนี้สื่อถึงจังหวะที่ต้องทบทวนรายละเอียดและวางแผนให้รอบคอบก่อนตัดสินใจ";
       var doList = m ? m.doList : ["ตรวจสอบข้อมูลให้ครบถ้วน", "ตั้งงบประมาณล่วงหน้า"];
       var avoidList = m ? m.avoidList : ["ตัดสินใจแบบเร่งรีบ", "ใช้จ่ายเกินเพดานที่ตั้งไว้"];
@@ -469,26 +448,73 @@
         }
       }
 
+      var shareText = title + " — " + summary + " | เลขนำโชค: " + nums;
+      lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
+      var encoded = encodeURIComponent(shareText + " " + window.location.href);
+
       var box = document.getElementById("dreamResult");
       box.classList.remove("hidden");
       box.innerHTML =
         '<div class="result-grid">' +
           '<div>' +
-            '<h2 style="color:#1b1236;margin-bottom:6px;">' + title + '</h2>' +
-            '<div style="font-size:13px;color:#5a4b81;margin-bottom:10px;">โหมดดูเฉพาะคำทำนายฝัน' + dobMeta + '</div>' +
-            '<p style="margin:0 0 12px;">' + summary + '</p>' +
+            '<h2 style="color:#1b1236;margin-bottom:4px;">' + title + '</h2>' +
+            '<div style="font-size:13px;color:#5a4b81;">' + (showDob ? "โหมดผูกวันเกิด" : "โหมดดูเฉพาะคำทำนายฝัน") + dobMeta + '</div>' +
+            '<div class="intro-box"><strong>เกริ่นนำภาพรวม:</strong> ' + intro + '</div>' +
+            '<p style="margin:0 0 12px;"><strong>สรุปคำทำนาย:</strong> ' + summary + '</p>' +
             '<strong style="color:#2b1464;">สิ่งที่แนะนำให้ทำ</strong>' +
             '<ul class="bullet-list"><li>' + doList.join("</li><li>") + '</li></ul>' +
             '<strong style="color:#9f1239;">เรื่องที่ควรระวัง</strong>' +
             '<ul class="bullet-list"><li>' + avoidList.join("</li><li>") + '</li></ul>' +
+            '<div class="action-bar">' +
+              '<button type="button" onclick="copyText(lastReadingText, \'คัดลอกคำทำนายแล้ว\')">คัดลอกคำทำนาย</button>' +
+              '<button type="button" class="sec" onclick="shareResult(shareTextForCurrent())">แชร์</button>' +
+              '<a class="share-link" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(shareText) + '">LINE</a>' +
+              '<a class="share-link" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href) + '"e=' + encoded + '">Facebook</a>' +
+            '</div>' +
+            '<div class="toast" id="resultToast"></div>' +
           '</div>' +
           '<div class="lucky-box">' +
             '<div style="font-weight:800;color:#2b1464;">เลขนำโชคตามความเชื่อ</div>' +
             '<div class="lucky-nums">' + nums + '</div>' +
-            '<div style="font-size:12px;color:#5a4b81;margin-bottom:12px;">เป็นเพียงแนวทาง ไม่เกี่ยวกับการพนัน</div>' +
+            '<div style="font-size:12px;color:#5a4b81;margin-bottom:10px;">เป็นเพียงแนวทาง ไม่เกี่ยวกับการพนัน</div>' +
+            '<button type="button" class="sec" style="width:100%;margin-bottom:8px;" onclick="copyText(lastNums, \'คัดลอกเลข ' + nums + ' แล้ว\')">คัดลอกเลข</button>' +
             '<button type="button" class="lav" style="width:100%;" onclick="sendToBudget()">ส่งเลขไปจัดงบ (ข้อ 2)</button>' +
           '</div>' +
         '</div>';
+    }
+
+    function shareTextForCurrent() {
+      return lastReadingText || "ดูคำทำนายฝันและเลขนำโชค";
+    }
+
+    function copyText(txt, msg) {
+      var done = function () {
+        var t = document.getElementById("resultToast");
+        if (t) t.textContent = msg;
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+      } else {
+        fallbackCopy(txt, done);
+      }
+    }
+
+    function fallbackCopy(txt, done) {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function shareResult(text) {
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: text, url: window.location.href }).catch(function () {});
+      } else {
+        copyText(text + "\n" + window.location.href, "คัดลอกข้อความสำหรับแชร์แล้ว");
+      }
     }
 
     function sendToBudget() {
