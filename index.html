@@ -426,6 +426,23 @@
         var nums = m ? m.nums : "14, 29, 68, 79, 88";
         lastNums = nums;
 
+var personalNums = [];
+if (showDob) {
+  var dNum = Number($("thDay").value) || 0;
+  var mNum = Number($("thMonth").value) || 0;
+  var yNum = Number(rawYear) || 0;
+  var tDigits = Number(String(tVal || "").replace(/\D/g, "")) || 0;
+  var dobSeed = dNum * 7 + mNum * 13 + (yNum % 100) * 3 + tDigits;
+
+  if (dNum || mNum || yNum || tDigits) {
+    var p2 = String((dobSeed % 89) + 10);
+    var p3 = String(((dobSeed * 3) % 899) + 100);
+    personalNums = [p2, p3];
+  }
+}
+var personalText = personalNums.length ? personalNums.join(", ") : "";
+        
+
         var dobMeta = "";
         if (showDob) {
           var d = $("thDay").value;
