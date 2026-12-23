@@ -85,7 +85,8 @@
     @media (max-width: 720px) { .result-grid { grid-template-columns: 1fr; } }
     .intro-box { background: #fff; border-left: 4px solid #5b21b6; border-radius: 12px; padding: 12px 14px; margin: 10px 0 14px; line-height: 1.7; }
     .lucky-box { background: #fff; border: 1px solid #d8cbfa; border-radius: 16px; padding: 16px; text-align: center; }
-    .lucky-nums { font-size: 24px; font-weight: 800; color: #2b1464; letter-spacing: 5px; margin: 10px 0; }
+    .lucky-nums { font-size: 20px; font-weight: 800; color: #2b1464; letter-spacing: 1px; margin: 10px 0; line-height: 1.45; word-break: break-word; }
+    .lucky-note { font-size: 14px; font-weight: 700; color: #9f1239; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; padding: 10px; margin: 10px 0; }
     .bullet-list { margin: 6px 0 12px; padding-left: 20px; }
     .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .action-bar button, .action-bar a.share-link { background: #2b1464; color: #f6f3ff; border-color: #2b1464; font-size: 13.5px; padding: 8px 12px; }
@@ -339,14 +340,72 @@
 
       function $(id) { return document.getElementById(id); }
 
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
+      }
+
+      function loadDreamJSON() {
+        fetch("./dreams.json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length > 0) {
+              dreamDB = data;
+              console.log("Loaded dreams.json:", dreamDB.length, "items");
+            }
+          })
+          .catch(function (err) {
+            console.warn("ใช้ dreamDB สำรองแทน เนื่องจากโหลด dreams.json ไม่สำเร็จ:", err);
+          });
+      }
+
       function matchDream(raw) {
-        var t = String(raw || "").toLowerCase();
+        var t = String(raw || "").toLowerCase().trim();
+        if (!t) return null;
+        var best = null;
+        var bestScore = -1;
         for (var i = 0; i < dreamDB.length; i++) {
-          for (var j = 0; j < dreamDB[i].keys.length; j++) {
-            if (t.indexOf(dreamDB[i].keys[j].toLowerCase()) !== -1) return dreamDB[i];
+          var item = dreamDB[i];
+          var titleLower = String(item.title || "").toLowerCase();
+          var score = 0;
+          if (titleLower === t) score = 100;
+          else if (titleLower.indexOf(t) !== -1) score = 60;
+          if (Array.isArray(item.keys)) {
+            for (var j = 0; j < item.keys.length; j++) {
+              var k = String(item.keys[j] || "").toLowerCase();
+              if (!k) continue;
+              if (k === t) score = Math.max(score, 95);
+              else if (t.indexOf(k) !== -1) score = Math.max(score, 50 + k.length);
+              else if (k.indexOf(t) !== -1) score = Math.max(score, 30 + t.length);
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
           }
         }
-        return null;
+        return bestScore > 0 ? best : null;
+      }
+
+      function extractNumberTokens(numsStr, personalNums) {
+        var out = [];
+        var matches = String(numsStr || "").match(/\b\d{1,4}\b/g) || [];
+        for (var i = 0; i < matches.length && out.length < 6; i++) {
+          if (out.indexOf(matches[i]) === -1) out.push(matches[i]);
+        }
+        if (Array.isArray(personalNums)) {
+          for (var j = 0; j < personalNums.length; j++) {
+            var p = String(personalNums[j] || "").trim();
+            if (p && out.indexOf(p) === -1) out.push(p);
+          }
+        }
+        return out.length ? out.join(", ") : "13, 31";
       }
 
       function parse24h(raw) {
@@ -400,7 +459,7 @@
         var rem = total - per * list.length;
         var box = $("budgetResult");
         box.classList.remove("hidden");
-        box.innerHTML = "<strong>แผนคุมงบ (" + total + " บาท):</strong> แบ่ง " + list.length + " ตัว (<strong>" + list.join(", ") + "</strong>) เฉลี่ย <strong>" + per + " บาท</strong> กันสำรอง <strong>" + rem + " บาท</strong>";
+        box.innerHTML = "<strong>แผนคุมงบ (" + total + " บาท):</strong> แบ่ง " + list.length + " ตัว (<strong>" + escapeHtml(list.join(", ")) + "</strong>) เฉลี่ย <strong>" + per + " บาท</strong> กันสำรอง <strong>" + rem + " บาท</strong>";
       }
 
       function runDreamReading() {
@@ -419,33 +478,30 @@
         var dream = String($("dreamInput").value || "").trim() || "คนฝากลูก";
         var m = matchDream(dream);
         var title = m ? m.title : dream;
+        var category = m && m.category ? m.category : "";
+        var sourceRef = m && m.source_ref ? m.source_ref : "";
         var intro = m ? m.intro : "ภาพรวมของความฝันนี้สะท้อนจังหวะความคิดและสถานการณ์ที่กำลังก่อตัวขึ้นในชีวิตประจำวัน";
         var summary = m ? m.summary : "การฝันถึงเรื่องนี้สื่อถึงจังหวะที่ต้องทบทวนรายละเอียดและวางแผนให้รอบคอบก่อนตัดสินใจ";
-        var doList = m ? m.doList : ["ตรวจสอบข้อมูลให้ครบถ้วน", "ตั้งงบประมาณล่วงหน้า"];
-        var avoidList = m ? m.avoidList : ["ตัดสินใจแบบเร่งรีบ", "ใช้จ่ายเกินเพดานที่ตั้งไว้"];
-        var nums = m ? m.nums : "14, 29, 68, 79, 88";
-        lastNums = nums;
+        var doList = m && Array.isArray(m.doList) && m.doList.length ? m.doList : ["ตรวจสอบข้อมูลให้ครบถ้วน", "ตั้งงบประมาณล่วงหน้า"];
+        var avoidList = m && Array.isArray(m.avoidList) && m.avoidList.length ? m.avoidList : ["ตัดสินใจแบบเร่งรีบ", "ใช้จ่ายเกินเพดานที่ตั้งไว้"];
+        var numsRaw = m ? String(m.nums || "").trim() : "14, 29, 68, 79, 88";
+        var numsNote = m ? String(m.nums_note || "").trim() : "";
 
-var personalNums = [];
-if (showDob) {
-  var dNum = Number($("thDay").value) || 0;
-  var mNum = Number($("thMonth").value) || 0;
-  var yNum = Number(rawYear) || 0;
-  var tDigits = Number(String(tVal || "").replace(/\D/g, "")) || 0;
-  var dobSeed = dNum * 7 + mNum * 13 + (yNum % 100) * 3 + tDigits;
-
-  if (dNum || mNum || yNum || tDigits) {
-    var p2 = String((dobSeed % 89) + 10);
-    var p3 = String(((dobSeed * 3) % 899) + 100);
-    personalNums = [p2, p3];
-  }
-}
-var personalText = personalNums.length ? personalNums.join(", ") : "";
-lastNums = personalText ? (nums + ", " + personalText) : nums;
-
-var shareText = title + " — " + summary + " | เลขตำรา: " + nums + (personalText ? " | เลขเสริมวันเกิด: " + personalText : "");
-lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
-        
+        var personalNums = [];
+        if (showDob) {
+          var dNum = Number($("thDay").value) || 0;
+          var mNum = Number($("thMonth").value) || 0;
+          var yNum = Number(rawYear) || 0;
+          var tDigits = Number(String(tVal || "").replace(/\D/g, "")) || 0;
+          var dobSeed = dNum * 7 + mNum * 13 + (yNum % 100) * 3 + tDigits;
+          if (dNum || mNum || yNum || tDigits) {
+            var p2 = String((dobSeed % 89) + 10);
+            var p3 = String(((dobSeed * 3) % 899) + 100);
+            personalNums = [p2, p3];
+          }
+        }
+        var personalText = personalNums.length ? personalNums.join(", ") : "";
+        lastNums = extractNumberTokens(numsRaw, personalNums);
 
         var dobMeta = "";
         if (showDob) {
@@ -460,22 +516,38 @@ lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doLis
           if (tVal) dobMeta += " เวลา " + tVal + " น.";
         }
 
-        var shareText = title + " — " + summary + " | เลขนำโชค: " + nums;
+        var numSummaryForShare = numsRaw || (numsNote ? numsNote : "ไม่ระบุเลขเด่น");
+        var shareText = title + " — " + summary + " | เลขตำรา: " + numSummaryForShare + (personalText ? " | เลขเสริมวันเกิด: " + personalText : "");
         lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
+
         var lineUrl = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(shareText);
-        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + encodeURIComponent(shareText);
+        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + ""e=" + encodeURIComponent(shareText);
+
+        var luckyBlockHtml = "";
+        if (numsRaw) {
+          luckyBlockHtml += '<div class="lucky-nums">' + escapeHtml(numsRaw) + '</div>';
+        } else if (numsNote) {
+          luckyBlockHtml += '<div class="lucky-note">' + escapeHtml(numsNote) + '</div>';
+        } else {
+          luckyBlockHtml += '<div class="lucky-nums">14, 29, 68, 79, 88</div>';
+        }
+
+        var metaParts = [showDob ? "โหมดผูกวันเกิด" : "โหมดดูเฉพาะคำทำนายฝัน"];
+        if (category) metaParts.push(category);
+        if (sourceRef) metaParts.push(sourceRef);
+        if (dobMeta) metaParts.push(dobMeta.replace(/^ • /, ""));
 
         var box = $("dreamResult");
         box.classList.remove("hidden");
         box.innerHTML =
           '<div class="result-grid">' +
             '<div>' +
-              '<h2 style="color:#1b1236;margin-bottom:4px;">' + title + '</h2>' +
-              '<div style="font-size:13px;color:#5a4b81;">' + (showDob ? "โหมดผูกวันเกิด" : "โหมดดูเฉพาะคำทำนายฝัน") + dobMeta + '</div>' +
-              '<div class="intro-box"><strong>เกริ่นนำภาพรวม:</strong> ' + intro + '</div>' +
-              '<p style="margin:0 0 12px;"><strong>สรุปคำทำนาย:</strong> ' + summary + '</p>' +
-              '<strong style="color:#2b1464;">สิ่งที่แนะนำให้ทำ</strong><ul class="bullet-list"><li>' + doList.join("</li><li>") + '</li></ul>' +
-              '<strong style="color:#9f1239;">เรื่องที่ควรระวัง</strong><ul class="bullet-list"><li>' + avoidList.join("</li><li>") + '</li></ul>' +
+              '<h2 style="color:#1b1236;margin-bottom:4px;">' + escapeHtml(title) + '</h2>' +
+              '<div style="font-size:13px;color:#5a4b81;">' + escapeHtml(metaParts.join(" • ")) + '</div>' +
+              '<div class="intro-box"><strong>เกริ่นนำภาพรวม:</strong> ' + escapeHtml(intro) + '</div>' +
+              '<p style="margin:0 0 12px;"><strong>สรุปคำทำนาย:</strong> ' + escapeHtml(summary) + '</p>' +
+              '<strong style="color:#2b1464;">สิ่งที่แนะนำให้ทำ</strong><ul class="bullet-list"><li>' + doList.map(escapeHtml).join("</li><li>") + '</li></ul>' +
+              '<strong style="color:#9f1239;">เรื่องที่ควรระวัง</strong><ul class="bullet-list"><li>' + avoidList.map(escapeHtml).join("</li><li>") + '</li></ul>' +
               '<div class="action-bar">' +
                 '<button type="button" id="copyReadingBtn">คัดลอกคำทำนาย</button>' +
                 '<button type="button" class="sec" id="shareNativeBtn">แชร์</button>' +
@@ -486,11 +558,11 @@ lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doLis
             '</div>' +
             '<div class="lucky-box">' +
               '<div style="font-weight:800;color:#2b1464;">เลขนำโชคตามความเชื่อ</div>' +
-              '<div class="lucky-nums">' + nums + '</div>' +
+              luckyBlockHtml +
               (personalText
-  ? '<div style="font-size:13px;font-weight:700;color:#5b21b6;margin-top:8px;">เลขเสริมตามวันเกิด</div>' +
-    '<div class="lucky-nums" style="font-size:20px;margin:4px 0 8px;">' + personalText + '</div>'
-  : '') +
+                ? '<div style="font-size:13px;font-weight:700;color:#5b21b6;margin-top:8px;">เลขเสริมตามวันเกิด</div>' +
+                  '<div class="lucky-nums" style="font-size:18px;margin:4px 0 8px;">' + escapeHtml(personalText) + '</div>'
+                : '') +
               '<div style="font-size:12px;color:#5a4b81;margin-bottom:10px;">เป็นเพียงแนวทาง ไม่เกี่ยวกับการพนัน</div>' +
               '<button type="button" class="sec" style="width:100%;margin-bottom:8px;" id="copyNumsBtn">คัดลอกเลข</button>' +
               '<button type="button" class="lav" style="width:100%;" id="sendBudgetBtn">ส่งเลขไปจัดงบ (ข้อ 2)</button>' +
@@ -518,7 +590,7 @@ lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doLis
         for (var i = 0; i < clips.length; i++) {
           var c = clips[i]; v += c.views; r += c.reach; s += c.sales;
           var ctr = c.views ? ((c.clicks / c.views) * 100).toFixed(1) + "%" : "0.0%";
-          html += "<tr><td>" + c.plat + "</td><td>" + c.title + "</td><td>" + c.views + "</td><td>" + c.reach + "</td><td>" + ctr + "</td><td>" + c.sales + "</td></tr>";
+          html += "<tr><td>" + escapeHtml(c.plat) + "</td><td>" + escapeHtml(c.title) + "</td><td>" + c.views + "</td><td>" + c.reach + "</td><td>" + ctr + "</td><td>" + c.sales + "</td></tr>";
         }
         $("kpiViews").textContent = v.toLocaleString();
         $("kpiReach").textContent = r.toLocaleString();
@@ -532,6 +604,10 @@ lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doLis
         if (d.length === 2 && e.inputType !== "deleteContentBackward") this.value = d + ":";
         else if (d.length > 2) this.value = d.slice(0, 2) + ":" + d.slice(2);
         else this.value = d;
+      });
+
+      $("dreamInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); runDreamReading(); }
       });
 
       $("chipsBox").addEventListener("click", function (e) {
@@ -586,6 +662,8 @@ lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doLis
         });
         renderDashboard();
       });
+
+      loadDreamJSON();
     })();
   </script>
 </body>
