@@ -342,10 +342,10 @@
 
       function escapeHtml(s) {
         return String(s || "")
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">")
-          .replace(/"/g, """);
+          .replace(/&/g, "\u0026amp;")
+          .replace(/</g, "\u0026lt;")
+          .replace(/>/g, "\u0026gt;")
+          .replace(/"/g, "\u0026quot;");
       }
 
       function loadDreamJSON() {
@@ -521,7 +521,7 @@
         lastReadingText = shareText + "\nสิ่งที่ควรทำ: " + doList.join(", ") + "\nเรื่องที่ควรระวัง: " + avoidList.join(", ");
 
         var lineUrl = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(shareText);
-        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + ""e=" + encodeURIComponent(shareText);
+        var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + encodeURIComponent(shareText);
 
         var luckyBlockHtml = "";
         if (numsRaw) {
