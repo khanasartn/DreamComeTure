@@ -533,8 +533,8 @@
         }
 
         var metaParts = [showDob ? "โหมดผูกวันเกิด" : "โหมดดูเฉพาะคำทำนายฝัน"];
-        if (category) metaParts.push(category);
-        if (sourceRef) metaParts.push(sourceRef);
+        // hidden category
+        // hidden sourceRef
         if (dobMeta) metaParts.push(dobMeta.replace(/^ • /, ""));
 
         var box = $("dreamResult");
@@ -544,7 +544,7 @@
             '<div>' +
               '<h2 style="color:#1b1236;margin-bottom:4px;">' + escapeHtml(title) + '</h2>' +
               '<div style="font-size:13px;color:#5a4b81;">' + escapeHtml(metaParts.join(" • ")) + '</div>' +
-              '<div class="intro-box"><strong>เกริ่นนำภาพรวม:</strong> ' + escapeHtml(intro) + '</div>' +
+              '<div class="intro-box" style="display:none;"><strong>เกริ่นนำภาพรวม:</strong> ' + escapeHtml(intro) + '</div>' +
               '<p style="margin:0 0 12px;"><strong>สรุปคำทำนาย:</strong> ' + escapeHtml(summary) + '</p>' +
               '<strong style="color:#2b1464;">สิ่งที่แนะนำให้ทำ</strong><ul class="bullet-list"><li>' + doList.map(escapeHtml).join("</li><li>") + '</li></ul>' +
               '<strong style="color:#9f1239;">เรื่องที่ควรระวัง</strong><ul class="bullet-list"><li>' + avoidList.map(escapeHtml).join("</li><li>") + '</li></ul>' +
